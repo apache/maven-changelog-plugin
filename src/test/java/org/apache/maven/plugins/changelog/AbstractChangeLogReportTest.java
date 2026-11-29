@@ -22,15 +22,14 @@ import javax.inject.Inject;
 
 import java.io.File;
 
-import org.apache.maven.artifact.repository.ArtifactRepository;
-import org.apache.maven.execution.DefaultMavenExecutionRequest;
-import org.apache.maven.execution.MavenExecutionRequest;
 import org.apache.maven.execution.MavenSession;
-import org.apache.maven.internal.aether.DefaultRepositorySystemSessionFactory;
 import org.apache.maven.model.Plugin;
 import org.apache.maven.plugin.MojoExecution;
 import org.apache.maven.reporting.AbstractMavenReport;
+import org.apache.maven.repository.internal.MavenRepositorySystemUtils;
 import org.eclipse.aether.DefaultRepositorySystemSession;
+import org.eclipse.aether.RepositorySystem;
+import org.eclipse.aether.repository.LocalRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.mockito.Mockito;
 
@@ -47,7 +46,7 @@ abstract class AbstractChangeLogReportTest {
     private MavenSession mavenSession;
 
     @Inject
-    private DefaultRepositorySystemSessionFactory repoSessionFactory;
+    private RepositorySystem repositorySystem;
 
     @Inject
     private MojoExecution mojoExecution;
@@ -55,13 +54,9 @@ abstract class AbstractChangeLogReportTest {
     @BeforeEach
     void setUpRepositorySession() {
         // prepare realistic repository session
-        ArtifactRepository localRepo = Mockito.mock(ArtifactRepository.class);
-        Mockito.when(localRepo.getBasedir()).thenReturn(new File(getBasedir(), "target/local-repo").getAbsolutePath());
-
-        MavenExecutionRequest request = new DefaultMavenExecutionRequest();
-        request.setLocalRepository(localRepo);
-
-        DefaultRepositorySystemSession systemSession = repoSessionFactory.newRepositorySession(request);
+        DefaultRepositorySystemSession systemSession = MavenRepositorySystemUtils.newSession();
+        systemSession.setLocalRepositoryManager(repositorySystem.newLocalRepositoryManager(
+                systemSession, new LocalRepository(new File(getBasedir(), "target/local-repo"))));
         Mockito.when(mavenSession.getRepositorySession()).thenReturn(systemSession);
 
         Mockito.when(mojoExecution.getPlugin()).thenReturn(new Plugin());
