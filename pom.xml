@@ -145,7 +145,7 @@ under the License.
 
   <properties>
     <maven-scm.version>2.2.1</maven-scm.version>
-    <doxiaVersion>2.1.0</doxiaVersion>
+    <doxiaVersion>2.2.0</doxiaVersion>
     <mavenVersion>3.9.16</mavenVersion>
     <resolverVersion>1.9.27</resolverVersion>
     <!-- used in ITs -->
