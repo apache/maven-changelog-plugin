@@ -38,7 +38,6 @@ Add the provider as a dependency of the plugin in the `<build>` section, and sel
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-changelog-plugin</artifactId>
-        <version>${project.version}</version>
         <dependencies>
           <dependency>
             <groupId>com.google.code.maven-scm-provider-svnjava</groupId>
@@ -54,7 +53,6 @@ Add the provider as a dependency of the plugin in the `<build>` section, and sel
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-changelog-plugin</artifactId>
-        <version>${project.version}</version>
         <configuration>
           <providerImplementations>
             <svn>javasvn</svn>

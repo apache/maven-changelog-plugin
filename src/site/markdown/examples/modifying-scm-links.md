@@ -24,7 +24,6 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-#set($h2 = '##')
 
 # Modifying SCM Links
 
@@ -45,7 +44,7 @@ Three parameters control the links:
 repository, such as `src/main/java/Foo.java`. A template without `%FILE%` gets the path appended at
 the end.
 
-$h2 GitHub
+## GitHub
 
 The following configuration links files to the default branch, revisions of a file to that commit,
 and change sets to the commit page:
@@ -58,7 +57,6 @@ and change sets to the commit page:
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-changelog-plugin</artifactId>
-        <version>${project.version}</version>
         <configuration>
           <displayFileDetailUrl>https://github.com/your-org/your-project/blob/main/%FILE%</displayFileDetailUrl>
           <displayFileRevDetailUrl>https://github.com/your-org/your-project/blob/%REV%/%FILE%</displayFileRevDetailUrl>
@@ -71,11 +69,11 @@ and change sets to the commit page:
 </project>
 ```
 
-$h2 Repository browsers that need encoded paths
+## Repository browsers that need encoded paths
 
 Some repository browsers, such as Gitblit, expect the slashes in a file path to be URL-encoded. Set
 `encodeFileUri` to `true` to encode `%FILE%`.
 
-$h2 Leaving out files and revisions
+## Leaving out files and revisions
 
 To list only the date, author and message of each change, set `omitFileAndRevision` to `true`.

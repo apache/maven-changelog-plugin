@@ -39,7 +39,6 @@ With the following configuration, the generated reports will cover SCM activitie
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-changelog-plugin</artifactId>
-        <version>${project.version}</version>
         <configuration>
           <type>date</type>
           <dates>

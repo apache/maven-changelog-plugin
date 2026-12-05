@@ -32,10 +32,6 @@ threat model it links before reporting issues.
 - The plugin runs on Maven 3.9.0 or later. `<prerequisites>` stays a literal
   `3.9.0`; `mavenVersion` (the latest 3.9.x) and `resolverVersion` (1.9.x)
   only set the compile-time API. Maven core artifacts are `provided`.
-- The reports support Doxia 2 only, that is maven-site-plugin 3.20.0 or later;
-  do not add code for Doxia 1 site plugins.
-- `maven-reporting-api` stays on 4.0.0: maven-site-plugin 3.22 and older load
-  that version. Dependabot ignores 4.1.0 and later.
 - Dependabot also keeps Maven at 3.9.x, Resolver at 1.9.x, SLF4J at 1.7.x and
   Mockito at 4.x (Mockito 5 needs Java 11; the bytecode floor is Java 8).
 - The plugin bundles the Maven SCM 2 providers for Git (`gitexe`), Mercurial,
@@ -59,10 +55,8 @@ threat model it links before reporting issues.
   `%FILE%` and `%REV%` tokens; without them, `generateLinks` builds
   ViewVC-style URLs from `<scm><url>`.
 - The user documentation in `src/site/markdown` has one page per task under
-  `examples/`. Pages ending in `.vm` are Velocity templates: use
-  `${project.version}` for the plugin version, and write `$h2`/`$h3`
-  (defined with `#set($h2 = '##')`) instead of `##`/`###` headings, which
-  Velocity drops as comments.
+  `examples/`. The pages are plain Markdown; POM snippets leave out the
+  plugin `<version>`.
 
 ## Coding
 

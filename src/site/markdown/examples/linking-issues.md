@@ -21,7 +21,6 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-#set($h2 = '##')
 
 # Linking Issue IDs
 
@@ -34,7 +33,7 @@ The changelog report turns issue IDs in commit messages into links. Two paramete
 
 The link takes the whole match of the pattern, so the pattern must match only the ID.
 
-$h2 JIRA
+## JIRA
 
 ```xml
 <project>
@@ -44,7 +43,6 @@ $h2 JIRA
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-changelog-plugin</artifactId>
-        <version>${project.version}</version>
         <configuration>
           <issueLinkUrl>https://jira.example.com/browse/%ISSUE%</issueLinkUrl>
         </configuration>
@@ -55,7 +53,7 @@ $h2 JIRA
 </project>
 ```
 
-$h2 GitHub pull requests
+## GitHub pull requests
 
 A pull request merged with "Squash and merge" ends its commit subject with the number, such as
 `Fix the date format (#123)`. Lookarounds keep the `#` and the parentheses out of the match, so only
@@ -69,9 +67,8 @@ the number becomes the link:
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-changelog-plugin</artifactId>
-        <version>${project.version}</version>
         <configuration>
-          <issueIDRegexPattern>(?&lt;=\(#)\d+(?=\))</issueIDRegexPattern>
+          <issueIDRegexPattern>(?<=\(#)\d+(?=\))</issueIDRegexPattern>
           <issueLinkUrl>https://github.com/your-org/your-project/pull/%ISSUE%</issueLinkUrl>
         </configuration>
       </plugin>

@@ -23,8 +23,6 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-#set($h2 = '##')
-#set($h3 = '###')
 
 # Usage
 
@@ -40,7 +38,6 @@ To generate the changelog reports, just add the following in your project's `pom
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-changelog-plugin</artifactId>
-        <version>${project.version}</version>
       </plugin>
     </plugins>
   </reporting>
@@ -70,9 +67,9 @@ Each report can also run on its own, for example `mvn changelog:changelog`; it t
 `target/reports`. The [examples](./index.html#Examples) show how to link files, commits and issue IDs to
 your web frontend.
 
-$h2 Troubleshooting
+## Troubleshooting
 
-$h3 The changelog report is empty
+### The changelog report is empty
 
 The reports are built from `target/changelog.xml`. Check that file first: if it is empty, the plugin got
 no change sets from your SCM.
@@ -84,19 +81,19 @@ no change sets from your SCM.
 - Delete `target/changelog.xml` after a configuration change; the plugin reuses it for
   `outputXMLExpiration` minutes. See [Controlling SCM Access](./examples/controlling-scm-access.html).
 
-$h3 The dates look wrong
+### The dates look wrong
 
 `dateFormat` tells the SCM provider how to read the dates in the SCM output; it does not format the
 report, and a wrong value garbles the dates. The `dates` of the `date` type always use `yyyy-MM-dd`.
 To change the dates in the report headings, use `headingDateFormat`; see
 [Changing the Heading Date Format](./examples/changing-heading-date-format.html).
 
-$h3 Developer names are not linked to the team page
+### Developer names are not linked to the team page
 
 The reports link an author to the [team page](./team.html) when the author, as the SCM reports it,
 matches the `id` or `name` of a `<developer>` in your POM. Other authors are listed without a link.
 
-$h3 The modules of a multi-module project have the wrong SCM URL
+### The modules of a multi-module project have the wrong SCM URL
 
 A module that defines no `<scm>` inherits its parent's, with the module's `artifactId` appended. Run
 `mvn help:effective-pom` in the module to see the URL the plugin uses, and set `<scm>` in the module if
