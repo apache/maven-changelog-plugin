@@ -60,7 +60,9 @@ threat model it links before reporting issues.
   ViewVC-style URLs from `<scm><url>`.
 - The user documentation in `src/site/markdown` has one page per task under
   `examples/`. Pages ending in `.vm` are Velocity templates: use
-  `${project.version}` for the plugin version.
+  `${project.version}` for the plugin version, and write `$h2`/`$h3`
+  (defined with `#set($h2 = '##')`) instead of `##`/`###` headings, which
+  Velocity drops as comments.
 
 ## Coding
 
