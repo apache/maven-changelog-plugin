@@ -21,6 +21,8 @@ specific language governing permissions and limitations
 under the License.
 -->
 
+#set($h2 = '##')
+
 # Linking Issue IDs
 
 The changelog report turns issue IDs in commit messages into links. Two parameters control this:
@@ -32,7 +34,7 @@ The changelog report turns issue IDs in commit messages into links. Two paramete
 
 The link takes the whole match of the pattern, so the pattern must match only the ID.
 
-## JIRA
+$h2 JIRA
 
 ```xml
 <project>
@@ -53,7 +55,7 @@ The link takes the whole match of the pattern, so the pattern must match only th
 </project>
 ```
 
-## GitHub pull requests
+$h2 GitHub pull requests
 
 A pull request merged with "Squash and merge" ends its commit subject with the number, such as
 `Fix the date format (#123)`. Lookarounds keep the `#` and the parentheses out of the match, so only

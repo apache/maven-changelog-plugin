@@ -32,6 +32,8 @@ threat model it links before reporting issues.
 - The plugin runs on Maven 3.9.0 or later. `<prerequisites>` stays a literal
   `3.9.0`; `mavenVersion` (the latest 3.9.x) and `resolverVersion` (1.9.x)
   only set the compile-time API. Maven core artifacts are `provided`.
+- The reports support Doxia 2 only, that is maven-site-plugin 3.20.0 or later;
+  do not add code for Doxia 1 site plugins.
 - `maven-reporting-api` stays on 4.0.0: maven-site-plugin 3.22 and older load
   that version. Dependabot ignores 4.1.0 and later.
 - Dependabot also keeps Maven at 3.9.x, Resolver at 1.9.x, SLF4J at 1.7.x and

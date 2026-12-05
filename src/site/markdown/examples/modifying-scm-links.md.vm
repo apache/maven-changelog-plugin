@@ -24,6 +24,8 @@ specific language governing permissions and limitations
 under the License.
 -->
 
+#set($h2 = '##')
+
 # Modifying SCM Links
 
 The reports link each file and revision to a web view of your repository. By default the links start
@@ -43,7 +45,7 @@ Three parameters control the links:
 repository, such as `src/main/java/Foo.java`. A template without `%FILE%` gets the path appended at
 the end.
 
-## GitHub
+$h2 GitHub
 
 The following configuration links files to the default branch, revisions of a file to that commit,
 and change sets to the commit page:
@@ -69,11 +71,11 @@ and change sets to the commit page:
 </project>
 ```
 
-## Repository browsers that need encoded paths
+$h2 Repository browsers that need encoded paths
 
 Some repository browsers, such as Gitblit, expect the slashes in a file path to be URL-encoded. Set
 `encodeFileUri` to `true` to encode `%FILE%`.
 
-## Leaving out files and revisions
+$h2 Leaving out files and revisions
 
 To list only the date, author and message of each change, set `omitFileAndRevision` to `true`.
