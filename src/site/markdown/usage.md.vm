@@ -51,9 +51,9 @@ Aside from the required plugin configuration parameters needed to generate the r
 <project>
   ...
   <scm>
-    <connection>scm:svn:http://server/path/to/project/trunk</connection>
-    <developerConnection>scm:svn:https://server/path/to/project/trunk</developerConnection>
-    <url>scm:svn:http://server/path/to/view/trunk</url>
+    <connection>scm:git:https://github.com/your-org/your-project.git</connection>
+    <developerConnection>scm:git:git@github.com:your-org/your-project.git</developerConnection>
+    <url>https://github.com/your-org/your-project/tree/main</url>
   </scm>
   ...
 </project>
@@ -62,6 +62,10 @@ Aside from the required plugin configuration parameters needed to generate the r
 Please refer to the Maven project descriptor for the description of the `scm` elements. It can be found [here](https://maven.apache.org/ref/current/maven-model/maven.html#class_scm).
 
 When you execute `mvn site`, you will see that the `changelog`, `dev-activity` and `file-activity` reports are included in the generated site.
+
+Each report can also run on its own, for example `mvn changelog:changelog`; it then writes its page to
+`target/reports`. The [examples](./index.html#Examples) show how to link files, commits and issue IDs to
+your web frontend.
 
 Sample Changelog report
 -----------------------

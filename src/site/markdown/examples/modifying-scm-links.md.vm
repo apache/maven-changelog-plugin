@@ -26,11 +26,27 @@ under the License.
 
 # Modifying SCM Links
 
-The plugin normally works out of the box with the most popular web frontends for SCM systems. If for some reason the links to the web frontend for your SCM system are not correct, you can tweak the links by configuring the plugin properly. This is done with the `<displayFileDetailUrl>` element.
+The reports link each file and revision to a web view of your repository. By default the links start
+from `<project><scm><url>`, and the revision links use the query format of ViewVC
+(`?rev=...&content-type=text/vnd.viewcvs-markup`). For any other web frontend, such as GitHub,
+GitLab or Gitea, set the link templates yourself.
 
-To your aid you have a special token `%FILE%` that corresponds to the relative path to the file in your repository. The path starts at the project's root in your SCM system.
+Three parameters control the links:
 
-The following configuration will use alternate URLs to your SCM system:
+| Parameter | Used for | Tokens |
+|---|---|---|
+| `displayFileDetailUrl` | a file | `%FILE%` |
+| `displayFileRevDetailUrl` | a file at a given revision; defaults to `displayFileDetailUrl` | `%FILE%`, `%REV%` |
+| `displayChangeSetDetailUrl` | a change set (a commit) | `%REV%` |
+
+`%FILE%` is the path of the file as your SCM reports it. For Git that is the path from the root of the
+repository, such as `src/main/java/Foo.java`. A template without `%FILE%` gets the path appended at
+the end.
+
+## GitHub
+
+The following configuration links files to the default branch, revisions of a file to that commit,
+and change sets to the commit page:
 
 ```xml
 <project>
@@ -42,7 +58,9 @@ The following configuration will use alternate URLs to your SCM system:
         <artifactId>maven-changelog-plugin</artifactId>
         <version>${project.version}</version>
         <configuration>
-          <displayFileDetailUrl>http://checkstyle.cvs.sourceforge.net/checkstyle%FILE%?view=markup</displayFileDetailUrl>
+          <displayFileDetailUrl>https://github.com/your-org/your-project/blob/main/%FILE%</displayFileDetailUrl>
+          <displayFileRevDetailUrl>https://github.com/your-org/your-project/blob/%REV%/%FILE%</displayFileRevDetailUrl>
+          <displayChangeSetDetailUrl>https://github.com/your-org/your-project/commit/%REV%</displayChangeSetDetailUrl>
         </configuration>
       </plugin>
     </plugins>
@@ -50,3 +68,12 @@ The following configuration will use alternate URLs to your SCM system:
   ...
 </project>
 ```
+
+## Repository browsers that need encoded paths
+
+Some repository browsers, such as Gitblit, expect the slashes in a file path to be URL-encoded. Set
+`encodeFileUri` to `true` to encode `%FILE%`.
+
+## Leaving out files and revisions
+
+To list only the date, author and message of each change, set `omitFileAndRevision` to `true`.
