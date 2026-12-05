@@ -26,22 +26,14 @@ under the License.
 
 # Changing Scm Implementation
 
-Starting version 2.3, you can change Apache Maven Scm implementation used for your scm (ie javasvn for svn scm).
+Starting with version 2.3, you can change the Apache Maven SCM provider implementation used for your SCM, for example the pure Java `javasvn` implementation for Subversion.
 
-Standard configuration :
+Add the provider as a dependency of the plugin in the `<build>` section, and select it with `providerImplementations` in the `<reporting>` section:
 
 ```xml
 <project>
-  .....
+  ...
   <build>
-    <extensions>
-      <extension>
-        <groupId>com.google.code.maven-scm-provider-svnjava</groupId>
-        <artifactId>maven-scm-provider-svnjava</artifactId>
-        <version>1.13</version>
-      </extension>
-    </extensions>
-
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
@@ -51,12 +43,11 @@ Standard configuration :
           <dependency>
             <groupId>com.google.code.maven-scm-provider-svnjava</groupId>
             <artifactId>maven-scm-provider-svnjava</artifactId>
-            <version>1.13</version>
+            <version>2.2.1</version>
           </dependency>
         </dependencies>
       </plugin>
     </plugins>
-
   </build>
   <reporting>
     <plugins>
@@ -72,46 +63,6 @@ Standard configuration :
       </plugin>
     </plugins>
   </reporting>
-  ...
-</project>
-```
-
-Configuration with Maven 3 only and the new site plugin configuration.
-
-```xml
-<project>
-  ...
-    <plugins>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-changelog-plugin</artifactId>
-        <version>${project.version}</version>
-        <dependencies>
-          <dependency>
-            <groupId>com.google.code.maven-scm-provider-svnjava</groupId>
-            <artifactId>maven-scm-provider-svnjava</artifactId>
-            <version>1.13</version>
-          </dependency>
-        </dependencies>
-      </plugin>
-      <plugin>
-        <artifactId>maven-site-plugin</artifactId>
-        <version>${sitePluginVersion}</version>
-        <configuration>
-          <reportPlugins>
-            <plugin>
-              <groupId>org.apache.maven.plugins</groupId>
-              <artifactId>maven-changelog-plugin</artifactId>
-              <configuration>
-                <providerImplementations>
-                  <svn>javasvn</svn>
-                </providerImplementations>
-              </configuration>
-            </plugin>
-          </reportPlugins>
-        </configuration>
-      </plugin>
-    </plugins>
   ...
 </project>
 ```
