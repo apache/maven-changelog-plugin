@@ -40,6 +40,8 @@ updates:
         versions: [">= 3.10.0"]
       - dependency-name: "org.apache.maven:maven-plugin-api"
         versions: [">= 3.10.0"]
+      - dependency-name: "org.apache.maven:maven-resolver-provider"
+        versions: [">= 3.10.0"]
       - dependency-name: "org.apache.maven:maven-settings"
         versions: [">= 3.10.0"]
       # Resolver 2.x is not part of the Maven 3.9 baseline.
