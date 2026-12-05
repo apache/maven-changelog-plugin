@@ -1319,7 +1319,7 @@ public class ChangeLogReport extends AbstractMavenReport {
         }
 
         if (developer != null) {
-            sink.link("team-list.html#" + developer.getId());
+            sink.link("team.html#" + developer.getId());
             sink.text(developer.getName());
             sink.link_();
         } else {

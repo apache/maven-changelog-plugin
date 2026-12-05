@@ -31,6 +31,7 @@ under the License.
           <scmUrl>scm://</scmUrl>
           <outputDirectory>site</outputDirectory>
           <offline>false</offline>
+          <connectionType>no-connection</connectionType>
         </configuration>
       </plugin>
     </plugins>

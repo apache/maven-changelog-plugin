@@ -21,16 +21,24 @@ package org.apache.maven.plugins.changelog;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Date;
+import java.util.List;
 
 import org.apache.maven.api.di.Provides;
 import org.apache.maven.api.plugin.testing.InjectMojo;
 import org.apache.maven.api.plugin.testing.MojoTest;
+import org.apache.maven.model.Developer;
 import org.apache.maven.plugin.MojoExecutionException;
+import org.apache.maven.plugins.changelog.stubs.ChangeSetsScmManagerStub;
 import org.apache.maven.plugins.changelog.stubs.FailedScmManagerStub;
 import org.apache.maven.plugins.changelog.stubs.MavenProjectStub;
 import org.apache.maven.plugins.changelog.stubs.ScmManagerStub;
 import org.apache.maven.plugins.changelog.stubs.ScmManagerWithHostStub;
 import org.apache.maven.project.MavenProject;
+import org.apache.maven.scm.ChangeFile;
+import org.apache.maven.scm.ChangeSet;
 import org.apache.maven.scm.manager.ScmManager;
 import org.junit.jupiter.api.Test;
 
@@ -39,8 +47,8 @@ import static org.apache.maven.api.plugin.testing.MojoExtension.getVariableValue
 import static org.apache.maven.api.plugin.testing.MojoExtension.setVariableValueToObject;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 
 /**
  * @author Edwin Punzalan
@@ -81,12 +89,10 @@ class ChangeLogReportTest extends AbstractChangeLogReportTest {
     @InjectMojo(goal = "changelog", pom = "src/test/plugin-configs/changelog/min-plugin-config.xml")
     void testFailedChangelog(ChangeLogReport mojo) throws Exception {
         scmManager = new FailedScmManagerStub();
+        useFreshOutputXml(mojo, "failed");
 
-        try {
-            executeMojo(mojo);
-        } catch (MojoExecutionException e) {
-            assertEquals("Command failed.", e.getCause().getCause().getMessage(), "Test thrown exception");
-        }
+        MojoExecutionException e = assertThrows(MojoExecutionException.class, () -> executeMojo(mojo));
+        assertEquals("Command failed.", e.getCause().getCause().getMessage(), "Test thrown exception");
     }
 
     @Test
@@ -103,15 +109,10 @@ class ChangeLogReportTest extends AbstractChangeLogReportTest {
     @Test
     @InjectMojo(goal = "changelog", pom = "src/test/plugin-configs/changelog/inv-type-plugin-config.xml")
     void testTypeException(ChangeLogReport mojo) throws Exception {
-        try {
-            executeMojo(mojo);
-
-            fail("Test exception on invalid type");
-        } catch (MojoExecutionException e) {
-            assertTrue(
-                    e.getCause().getMessage().startsWith("The type parameter has an invalid value: invalid."),
-                    "Test thrown exception");
-        }
+        MojoExecutionException e = assertThrows(MojoExecutionException.class, () -> executeMojo(mojo));
+        assertTrue(
+                e.getCause().getMessage().startsWith("The type parameter has an invalid value: invalid."),
+                "Test thrown exception");
     }
 
     @Test
@@ -129,13 +130,12 @@ class ChangeLogReportTest extends AbstractChangeLogReportTest {
     @Test
     @InjectMojo(goal = "changelog", pom = "src/test/plugin-configs/changelog/inv-date-plugin-config.xml")
     void testDateException(ChangeLogReport mojo) throws Exception {
-        try {
-            executeMojo(mojo);
-        } catch (MojoExecutionException e) {
-            assertTrue(
-                    e.getCause().getCause().getMessage().startsWith("Please use this date pattern: "),
-                    "Test thrown exception");
-        }
+        useFreshOutputXml(mojo, "invalid-date");
+
+        MojoExecutionException e = assertThrows(MojoExecutionException.class, () -> executeMojo(mojo));
+        assertTrue(
+                e.getCause().getCause().getMessage().startsWith("Please use this date pattern: "),
+                "Test thrown exception");
     }
 
     @Test
@@ -167,14 +167,11 @@ class ChangeLogReportTest extends AbstractChangeLogReportTest {
     @Test
     @InjectMojo(goal = "changelog", pom = "src/test/plugin-configs/changelog/no-scm-plugin-config.xml")
     void testNoScmConnection(ChangeLogReport mojo) throws Exception {
-        try {
-            executeMojo(mojo);
-        } catch (MojoExecutionException e) {
-            assertEquals(
-                    "SCM Connection is not set.",
-                    e.getCause().getCause().getCause().getMessage(),
-                    "Test thrown exception");
-        }
+        useFreshOutputXml(mojo, "no-scm");
+
+        MojoExecutionException e = assertThrows(MojoExecutionException.class, () -> executeMojo(mojo));
+        assertEquals(
+                "SCM Connection is not set.", e.getCause().getCause().getCause().getMessage(), "Test thrown exception");
     }
 
     @Test
@@ -246,6 +243,133 @@ class ChangeLogReportTest extends AbstractChangeLogReportTest {
         assertTrue(
                 changelogXml.startsWith("<?xml version=\"1.0\" encoding=\"" + expected + "\"?>"),
                 "Wrong encoding attribute in changelog.xml: " + changelogXml);
+    }
+
+    @Test
+    @InjectMojo(goal = "changelog", pom = "src/test/plugin-configs/changelog/min-plugin-config.xml")
+    void testProviderImplementationsAreApplied(ChangeLogReport mojo) throws Exception {
+        ScmManagerStub manager = new ScmManagerStub();
+        scmManager = manager;
+        useFreshOutputXml(mojo, "provider-implementations");
+        setVariableValueToObject(mojo, "providerImplementations", Collections.singletonMap("svn", "javasvn"));
+
+        executeMojo(mojo);
+
+        assertEquals(Collections.singletonMap("svn", "javasvn"), manager.getProviderImplementations());
+    }
+
+    @Test
+    @InjectMojo(goal = "changelog", pom = "src/test/plugin-configs/changelog/min-plugin-config.xml")
+    void testIncludesAndExcludesFilterTheChangeSets(ChangeLogReport mojo) throws Exception {
+        scmManager = new ChangeSetsScmManagerStub(
+                changeSet(
+                        "Change the sources",
+                        "jdoe",
+                        "1",
+                        "src/main/java/a/Foo.java",
+                        "src/main/java/a/FooParser.java"),
+                changeSet("Change the readme", "jdoe", "2", "README.md"));
+        useFreshOutputXml(mojo, "filters");
+        setVariableValueToObject(mojo, "includes", new String[] {"src/main/**"});
+        setVariableValueToObject(mojo, "excludes", new String[] {"**/*Parser.java"});
+
+        executeMojo(mojo);
+
+        File outputXML = getVariableValueFromObject(mojo, "outputXML");
+        String changelogXml = new String(Files.readAllBytes(outputXML.toPath()), StandardCharsets.UTF_8);
+        assertTrue(changelogXml.contains("src/main/java/a/Foo.java"), changelogXml);
+        assertFalse(changelogXml.contains("FooParser.java"), changelogXml);
+        assertFalse(changelogXml.contains("README.md"), changelogXml);
+        assertFalse(changelogXml.contains("Change the readme"), "a change set without files is dropped");
+    }
+
+    @Test
+    @InjectMojo(goal = "changelog", pom = "src/test/plugin-configs/changelog/min-plugin-config.xml")
+    void testIssueIdsAreLinkedToJiraByDefault(ChangeLogReport mojo) throws Exception {
+        scmManager = new ChangeSetsScmManagerStub(changeSet("MCHANGELOG-79 Support tags", "jdoe", "1", "a.txt"));
+        useFreshOutputXml(mojo, "jira-links");
+
+        String html = executeMojo(mojo, true);
+
+        assertTrue(html.contains("href=\"https://issues.apache.org/jira/browse/MCHANGELOG-79\""), html);
+    }
+
+    @Test
+    @InjectMojo(goal = "changelog", pom = "src/test/plugin-configs/changelog/min-plugin-config.xml")
+    void testIssueIdPatternLinksOnlyTheMatch(ChangeLogReport mojo) throws Exception {
+        scmManager = new ChangeSetsScmManagerStub(
+                changeSet("Fix the dates (#42), see other-org/other-repo#7", "jdoe", "1", "a.txt"));
+        useFreshOutputXml(mojo, "github-links");
+        // the pattern the documentation recommends for GitHub squash merges
+        setVariableValueToObject(mojo, "issueIDRegexPattern", "(?<=\\(#)\\d+(?=\\))");
+        setVariableValueToObject(mojo, "issueLinkUrl", "https://github.com/o/r/pull/%ISSUE%");
+
+        String html = executeMojo(mojo, true);
+
+        assertTrue(html.contains("(#<a href=\"https://github.com/o/r/pull/42\">42</a>)"), html);
+        assertFalse(html.contains("/pull/7"), html);
+    }
+
+    @Test
+    @InjectMojo(goal = "changelog", pom = "src/test/plugin-configs/changelog/min-plugin-config.xml")
+    void testLinkTemplatesReplaceTheTokens(ChangeLogReport mojo) throws Exception {
+        ChangeSet changeSet = changeSet("Change", "jdoe", "abc123", "src/main/java/a/Foo.java");
+        // a file without a revision is linked through displayFileDetailUrl
+        changeSet.addFile(new ChangeFile("README.md"));
+        scmManager = new ChangeSetsScmManagerStub(changeSet);
+        useFreshOutputXml(mojo, "link-templates");
+        setVariableValueToObject(mojo, "displayFileDetailUrl", "https://github.com/o/r/blob/main/%FILE%");
+        setVariableValueToObject(mojo, "displayFileRevDetailUrl", "https://github.com/o/r/blob/%REV%/%FILE%");
+        setVariableValueToObject(mojo, "displayChangeSetDetailUrl", "https://github.com/o/r/commit/%REV%");
+
+        String html = executeMojo(mojo, true);
+
+        assertTrue(html.contains("href=\"https://github.com/o/r/blob/abc123/src/main/java/a/Foo.java\""), html);
+        assertTrue(html.contains("href=\"https://github.com/o/r/commit/abc123\""), html);
+        assertTrue(html.contains("href=\"https://github.com/o/r/blob/main/README.md\""), html);
+    }
+
+    @Test
+    @InjectMojo(goal = "changelog", pom = "src/test/plugin-configs/changelog/min-plugin-config.xml")
+    void testDevelopersAreLinkedToTheTeamPage(ChangeLogReport mojo) throws Exception {
+        scmManager = new ChangeSetsScmManagerStub(changeSet("Change", "jdoe", "1", "a.txt"));
+        useFreshOutputXml(mojo, "team-links");
+        Developer developer = new Developer();
+        developer.setId("jdoe");
+        developer.setName("John Doe");
+        setVariableValueToObject(mojo, "developers", Collections.singletonList(developer));
+
+        String html = executeMojo(mojo, true);
+
+        assertTrue(html.contains("<a href=\"team.html#jdoe\">John Doe</a>"), html);
+    }
+
+    @Test
+    @InjectMojo(goal = "changelog", pom = "src/test/plugin-configs/changelog/min-plugin-config.xml")
+    void testSkipDisablesTheReport(ChangeLogReport mojo) throws Exception {
+        assertTrue(mojo.canGenerateReport());
+
+        setVariableValueToObject(mojo, "skip", true);
+
+        assertFalse(mojo.canGenerateReport());
+    }
+
+    private static ChangeSet changeSet(String comment, String author, String revision, String... files) {
+        List<ChangeFile> changeFiles = new ArrayList<>();
+        for (String file : files) {
+            changeFiles.add(new ChangeFile(file, revision));
+        }
+        return new ChangeSet(new Date(), comment, author, changeFiles);
+    }
+
+    /**
+     * Points the report at its own, absent changelog.xml, so that it queries the SCM stub instead of a cache
+     * another test left behind.
+     */
+    private static void useFreshOutputXml(ChangeLogReport mojo, String name) throws Exception {
+        File outputXML = new File(getBasedir(), "target/changelog-test/" + name + "/changelog.xml");
+        Files.deleteIfExists(outputXML.toPath());
+        setVariableValueToObject(mojo, "outputXML", outputXML);
     }
 
     private void executeMojo(ChangeLogReport mojo) throws Exception {
