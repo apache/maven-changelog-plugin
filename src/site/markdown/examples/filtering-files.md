@@ -1,7 +1,5 @@
 ---
-title: Using Tag Type
-author: 
-  - July 2006
+title: Filtering Files
 ---
 
 <!--
@@ -23,13 +21,17 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-# Using Tag Type
+# Filtering Files
 
-To generate the changelog reports showing what has changed between two tags, you should use the "tag" `type`.
+Use `includes` and `excludes` to limit the reports to some of the files in your repository. A change
+set whose files are all filtered out disappears from the reports.
 
-With the following configuration, reports will be generated that covers SCM activities between the `alpha-2` tag and the `alpha-3` tag.
+The patterns match the whole path of a file as your SCM reports it; for Git, the path from the root of
+the repository. `*` matches any characters except `/`, and `**` matches any characters including `/`.
+A file is kept when it matches at least one include, or when there are no includes, and matches no
+exclude.
 
-**Note:** With Subversion, the plugin resolves each tag to its last changed revision. Use the `tagBase` parameter to set the URL of the tags directory if it is not in the standard location.
+The following configuration reports only the main sources, and leaves out generated parsers:
 
 ```xml
 <project>
@@ -39,13 +41,13 @@ With the following configuration, reports will be generated that covers SCM acti
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-changelog-plugin</artifactId>
-        <version>${project.version}</version>
         <configuration>
-          <type>tag</type>
-          <tags>
-            <tag implementation="java.lang.String">alpha-2</tag>
-            <tag implementation="java.lang.String">alpha-3</tag>
-          </tags>
+          <includes>
+            <include>src/main/**</include>
+          </includes>
+          <excludes>
+            <exclude>**/*Parser.java</exclude>
+          </excludes>
         </configuration>
       </plugin>
     </plugins>
@@ -53,3 +55,7 @@ With the following configuration, reports will be generated that covers SCM acti
   ...
 </project>
 ```
+
+The plugin filters the change sets before it caches them in `target/changelog.xml`. After you change
+the filters, delete that file or set `outputXMLExpiration` to `0`; see
+[Controlling SCM Access](./controlling-scm-access.html).

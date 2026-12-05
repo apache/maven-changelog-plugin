@@ -38,7 +38,6 @@ This is done with the `<headingDateFormat>` configuration element. It takes a st
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-changelog-plugin</artifactId>
-        <version>${project.version}</version>
         <configuration>
           <type>range</type>
           <range>30</range>

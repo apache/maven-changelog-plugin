@@ -21,11 +21,10 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-#set($h2 = '##')
 
 # Controlling SCM Access
 
-$h2 One SCM query for all reports
+## One SCM query for all reports
 
 The first report that runs writes the change sets to `target/changelog.xml`. The other reports, and
 later builds, read that file instead of querying the SCM again, as long as it is younger than
@@ -35,7 +34,7 @@ build, for example while you try out a configuration.
 In offline mode (`mvn -o`) the plugin needs a cached `target/changelog.xml`, and fails with
 "This report requires online mode" without one.
 
-$h2 Choosing the connection
+## Choosing the connection
 
 The plugin reads the SCM location from `<project><scm><connection>`. To use
 `<developerConnection>` instead, for example because only that one carries credentials:
@@ -48,7 +47,6 @@ The plugin reads the SCM location from `<project><scm><connection>`. To use
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-changelog-plugin</artifactId>
-        <version>${project.version}</version>
         <configuration>
           <connectionType>developerConnection</connectionType>
         </configuration>
@@ -64,7 +62,7 @@ your `settings.xml` whose `id` is the host name of the repository, followed by `
 connection URL has a port. The `username`, `password`, `privateKey` and `passphrase` parameters
 override the server entry; keep them out of the POM.
 
-$h2 Skipping the reports
+## Skipping the reports
 
 Set `changelog.skip` to `true`, for example `mvn site -Dchangelog.skip=true`, to skip all three
 reports in a build.

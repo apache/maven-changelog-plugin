@@ -28,8 +28,7 @@ Version 3.0.0 is the first final release since 2.3. Check these points when you 
 ## Requirements
 
 - Maven 3.9.0 or later, and Java 8 or later.
-- maven-site-plugin 3.20.0 or later. The reports are built with Doxia 2, and only the site plugins
-  based on Doxia 2 are supported.
+- maven-site-plugin 3.20.0 or later.
 
 ## SCM providers
 

@@ -37,7 +37,6 @@ The following configuration will generate reports that covers SCM activities fro
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-changelog-plugin</artifactId>
-        <version>${project.version}</version>
         <configuration>
           <type>range</type>
           <range>30</range>

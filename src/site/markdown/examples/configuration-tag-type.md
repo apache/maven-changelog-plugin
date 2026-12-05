@@ -1,8 +1,7 @@
 ---
-title: Selecting Reports
+title: Using Tag Type
 author: 
-  - Dennis Lundberg
-date: October 2006
+  - July 2006
 ---
 
 <!--
@@ -24,13 +23,13 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-# Selecting Reports
+# Using Tag Type
 
-The plugin normally generates 3 reports: `changelog`, `dev-activity` and `file-activity`. By default all three reports are generated. It is possible to configure the plugin so that only a few of these reports are generated. This is done using `<reportSets>`.
+To generate the changelog reports showing what has changed between two tags, you should use the "tag" `type`.
 
-The following configuration will generate only the `changelog` and `file-activity` reports.
+With the following configuration, reports will be generated that covers SCM activities between the `alpha-2` tag and the `alpha-3` tag.
 
-**Note:** The `reportSets` element is not part of the `configuration` element. Instead, the `configuration` is found inside the `reportSet` element.
+**Note:** With Subversion, the plugin resolves each tag to its last changed revision. Use the `tagBase` parameter to set the URL of the tags directory if it is not in the standard location.
 
 ```xml
 <project>
@@ -40,20 +39,13 @@ The following configuration will generate only the `changelog` and `file-activit
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-changelog-plugin</artifactId>
-        <version>${project.version}</version>
-        <reportSets>
-          <reportSet>
-            <id>dual-report</id>
-            <configuration>
-              <type>range</type>
-              <range>30</range>
-            </configuration>
-            <reports>
-              <report>changelog</report>
-              <report>file-activity</report>
-            </reports>
-          </reportSet>
-        </reportSets>
+        <configuration>
+          <type>tag</type>
+          <tags>
+            <tag implementation="java.lang.String">alpha-2</tag>
+            <tag implementation="java.lang.String">alpha-3</tag>
+          </tags>
+        </configuration>
       </plugin>
     </plugins>
   </reporting>

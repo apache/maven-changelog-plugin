@@ -40,7 +40,6 @@ Configuring this is done in the same way as for the maven-scm-plugin. So if you 
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-changelog-plugin</artifactId>
-        <version>${project.version}</version>
         <configuration>
           <systemProperties>
             <property>
