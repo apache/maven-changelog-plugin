@@ -20,7 +20,9 @@ package org.apache.maven.plugins.changelog.stubs;
 
 import java.io.File;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.apache.maven.scm.CommandParameters;
@@ -54,6 +56,8 @@ import org.apache.maven.scm.repository.ScmRepository;
  * @author Edwin Punzalan
  */
 public class ScmManagerStub implements ScmManager {
+    private final Map<String, String> providerImplementations = new HashMap<>();
+
     private ScmProvider scmProvider;
 
     /**
@@ -468,7 +472,14 @@ public class ScmManagerStub implements ScmManager {
      */
     @Override
     public void setScmProviderImplementation(String providerType, String providerImplementation) {
-        // nop
+        providerImplementations.put(providerType, providerImplementation);
+    }
+
+    /**
+     * @return the provider implementations the report asked for, by provider type
+     */
+    public Map<String, String> getProviderImplementations() {
+        return providerImplementations;
     }
 
     /**
