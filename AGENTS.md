@@ -77,14 +77,21 @@ Before submitting a PR, run `mvn spotless:apply` to format the files, then
 Unit tests use JUnit 5 and the `@MojoTest` extension from
 maven-plugin-testing-harness: `@InjectMojo(goal = ..., pom = ...)` loads a
 POM from `src/test/plugin-configs/<goal>/`. SCM access goes through the stubs
-in `src/test/java/.../changelog/stubs`, so the tests need no repository.
+in `src/test/java/.../changelog/stubs`, so the tests need no repository;
+`ChangeSetsScmManagerStub` returns the change sets a test passes in.
+
+Every report reuses `outputXML` while it is younger than
+`outputXMLExpiration`, so a test that must reach the SCM or one of its error
+paths points `outputXML` at its own, absent file (`useFreshOutputXml` in
+`ChangeLogReportTest`); otherwise another test's cache hides the path.
+Prefer a unit test: the integration test is for what only a real site build
+shows.
 
 ### Integration tests
 
-`mvn -P run-its verify` runs the two projects under `src/it`; select one
-with `-Dinvoker.test=<name>`. `with-svnjava-maven-3` reads the
-history of `svn.apache.org` over the network, so it fails without access
-to that host.
+`mvn -P run-its verify` also runs `src/it/project-reporting-output-encoding`,
+which builds a site with all three reports through the maven-site-plugin
+version of the parent POM.
 
 ## Pull requests
 
