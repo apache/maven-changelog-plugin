@@ -43,7 +43,7 @@ under the License.
 The Changelog plugin generates reports based on the changes in the Software Configuration Management or SCM
 while the Changes plugin generates reports either from a changes.xml file or from the JIRA issue management
 system. For more information about the changes plugin, see
-[http://maven.apache.org/plugins/maven-changes-plugin](http://maven.apache.org/plugins/maven-changes-plugin/)
+[https://maven.apache.org/plugins/maven-changes-plugin/](https://maven.apache.org/plugins/maven-changes-plugin/)
 
 <a id="What_is_Software_Configuration_Management_or_SCM"></a>
 
@@ -95,7 +95,7 @@ mvn scm:changelog
 
 It should show you the latest changes made in your SCM. It uses the default settings, but you can change these
 by specifying parameters on the command line. Read more about this in
-[the scm-plugin documentation](http://maven.apache.org/scm/plugins/examples/scm-advance-features.html).
+[the scm:changelog goal documentation](https://maven.apache.org/scm/maven-scm-plugin/changelog-mojo.html).
 
 <a id="Where_can_I_find_a_working_configuration_for_this_plugin"></a>
 
@@ -103,10 +103,12 @@ by specifying parameters on the command line. Read more about this in
 
 The plugin itself is configured to generate a changelog report. This is done using the bare minimum of
 configuration. Have a look at the `<scm>` and `<reporting>/<plugins>` elements in the
-[pom.xml](http://svn.apache.org/repos/asf/maven/plugins/trunk/maven-changelog-plugin/pom.xml) of this plugin.
+[pom.xml](https://github.com/apache/maven-changelog-plugin/blob/master/pom.xml) of this plugin.
 The generated report is found [here](changelog.html).
 
 ### How do I use this plugin with Perforce?
+
+**Note:** Since version 3.0.0-M1, the plugin bundles only the Git, Mercurial, Subversion and local SCM providers, and Maven SCM 2 has no Perforce provider. This answer applies to version 2.3 and earlier.
 
 You have to specify your `clientspec` in the `<systemProperties>` element of this plugin's &lt;configuration&gt;
 element.
@@ -128,7 +130,7 @@ element.
 
 ### The Developer Activity report is blank, but the other reports are fine
 
-You need to add [`<developer>`](http://maven.apache.org/ref/current/maven-model/maven.html#class_developer)
+You need to add [`<developer>`](https://maven.apache.org/ref/current/maven-model/maven.html#class_developer)
 elements in your `pom.xml` file. Their id:s need to match the userid:s that are used in your SCM system. Only
 checkins made by a developer found in the pom will be added to the Developer Activity report.
 

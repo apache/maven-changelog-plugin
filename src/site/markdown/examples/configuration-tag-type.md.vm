@@ -29,7 +29,7 @@ To generate the changelog reports showing what has changed between two tags, you
 
 With the following configuration, reports will be generated that covers SCM activities between the `alpha-2` tag and the `alpha-3` tag.
 
-**Note:** The "tag" type is not supported if you are using Subversion. 
+**Note:** With Subversion, the plugin resolves each tag to its last changed revision. Use the `tagBase` parameter to set the URL of the tags directory if it is not in the standard location.
 
 ```xml
 <project>

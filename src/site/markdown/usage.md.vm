@@ -59,7 +59,7 @@ Aside from the required plugin configuration parameters needed to generate the r
 </project>
 ```
 
-Please refer to the Maven project descriptor for the description of the `scm` elements. It can be found [here](http://maven.apache.org/ref/current/maven-model/maven.html#class_scm).
+Please refer to the Maven project descriptor for the description of the `scm` elements. It can be found [here](https://maven.apache.org/ref/current/maven-model/maven.html#class_scm).
 
 When you execute `mvn site`, you will see that the `changelog`, `dev-activity` and `file-activity` reports are included in the generated site.
 

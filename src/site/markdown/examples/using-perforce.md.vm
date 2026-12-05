@@ -26,7 +26,9 @@ under the License.
 
 # Using Perforce
 
-The maven-changelog-plugin uses [Maven SCM](http://maven.apache.org/scm/) as an underlying layer, when accessing your SCM system. When Maven SCM is working with Perforce it needs a clientspec. This is provided by setting system properties that are then read by Maven SCM.
+The maven-changelog-plugin uses [Maven SCM](https://maven.apache.org/scm/) as an underlying layer, when accessing your SCM system. When Maven SCM is working with Perforce it needs a clientspec. This is provided by setting system properties that are then read by Maven SCM.
+
+**Note:** Since version 3.0.0-M1, the plugin bundles only the Git, Mercurial, Subversion and local SCM providers, and Maven SCM 2 has no Perforce provider. The configuration below applies to version 2.3 and earlier.
 
 Configuring this is done in the same way as for the maven-scm-plugin. So if you have a working configuration for maven-scm-plugin, you can just copy those lines over to your maven-changelog-plugin configuration. The following configuration shows an example of what this can look like.
 
