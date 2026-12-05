@@ -27,6 +27,7 @@ under the License.
       <item name="Plugin Documentation" href="plugin-info.html"/>
       <item name="Usage" href="usage.html"/>
       <item name="FAQ" href="faq.html"/>
+      <item name="Upgrading to 3.0.0" href="upgrading.html"/>
       <item name="Change Scm implementation" href="changing-scm-impl.html"/>
       <!-- According to https://issues.apache.org/jira/browse/MNGSITE-152 -->
       <item name="License" href="https://www.apache.org/licenses/"/>
@@ -35,6 +36,9 @@ under the License.
     <menu name="Examples">
       <item name="Changing the Heading Date Format" href="/examples/changing-heading-date-format.html"/>
       <item name="Modifying SCM Links" href="/examples/modifying-scm-links.html"/>
+      <item name="Linking Issue IDs" href="/examples/linking-issues.html"/>
+      <item name="Filtering Files" href="/examples/filtering-files.html"/>
+      <item name="Controlling SCM Access" href="/examples/controlling-scm-access.html"/>
       <item name="Selecting Reports" href="/examples/selecting-reports.html"/>
       <item name="Using Date Type" href="/examples/configuration-date-type.html"/>
       <item name="Using Range Type" href="/examples/configuration-range-type.html"/>

@@ -51,3 +51,10 @@ The following examples show how to use the Changelog Plugin in more advanced use
 - [Using Range Type](./examples/configuration-range-type.html)
 - [Using Tag Type](./examples/configuration-tag-type.html)
 - [Using Perforce](./examples/using-perforce.html)
+- [Modifying SCM Links](./examples/modifying-scm-links.html)
+- [Linking Issue IDs](./examples/linking-issues.html)
+- [Filtering Files](./examples/filtering-files.html)
+- [Controlling SCM Access](./examples/controlling-scm-access.html)
+- [Changing the Heading Date Format](./examples/changing-heading-date-format.html)
+
+Upgrading from 2.x? Read [Upgrading to 3.0.0](./upgrading.html) first.
