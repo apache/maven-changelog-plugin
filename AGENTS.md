@@ -42,6 +42,24 @@ threat model it links before reporting issues.
 - `SvnInfoCommandExpanded` under `org.apache.maven.plugins.changelog.scm`
   extends the `svnexe` provider to resolve a Subversion tag to a revision.
 
+## How the reports work
+
+- `ChangeLogReport` (goal `changelog`) gets the change sets from the SCM
+  through Maven SCM's `ScmManager`, filters them with `includes` and
+  `excludes`, and writes them to `target/changelog.xml`.
+- `DeveloperActivityReport` and `FileActivityReport` extend it and render
+  the same change sets differently.
+- Every report reads `target/changelog.xml` back (`ChangeLog` and
+  `ChangeLogHandler`) while it is younger than `outputXMLExpiration` minutes,
+  so one build queries the SCM once. Offline builds need that file.
+- File and revision links come from `displayFileDetailUrl`,
+  `displayFileRevDetailUrl` and `displayChangeSetDetailUrl` with the
+  `%FILE%` and `%REV%` tokens; without them, `generateLinks` builds
+  ViewVC-style URLs from `<scm><url>`.
+- The user documentation in `src/site/markdown` has one page per task under
+  `examples/`. Pages ending in `.vm` are Velocity templates: use
+  `${project.version}` for the plugin version.
+
 ## Coding
 
 Use test-first programming. Before fixing a bug or implementing a feature,

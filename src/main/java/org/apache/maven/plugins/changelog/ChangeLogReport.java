@@ -271,6 +271,8 @@ public class ChangeLogReport extends AbstractMavenReport {
 
     /**
      * If true, file and revision information is omitted for each SCM entry.
+     *
+     * @since 3.0.0-M1
      */
     @Parameter(property = "omitFileAndRevision", defaultValue = "false")
     private boolean omitFileAndRevision;
