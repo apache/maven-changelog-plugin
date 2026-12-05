@@ -27,7 +27,8 @@ project site: the changes in a date, range or tag interval (`changelog`), the
 commits per developer (`dev-activity`), and the most changed files
 (`file-activity`).
 
-It requires Maven 3.9.0 or later and Java 8 or later. It bundles the Git,
+It requires Maven 3.9.0 or later, Java 8 or later, and maven-site-plugin
+3.20.0 or later (Doxia 2). It bundles the Git,
 Mercurial, Subversion and local providers of Maven SCM 2; another provider can be
 added as a plugin dependency.
 
@@ -38,7 +39,7 @@ mvn changelog:changelog -Dchangelog.range=30    # one report, standalone
 
 - Documentation: <https://maven.apache.org/plugins/maven-changelog-plugin/>
 - Goals: <https://maven.apache.org/plugins/maven-changelog-plugin/plugin-info.html>
-- FAQ: <https://maven.apache.org/plugins/maven-changelog-plugin/faq.html>
+- Troubleshooting: <https://maven.apache.org/plugins/maven-changelog-plugin/usage.html#Troubleshooting>
 - Issues: <https://github.com/apache/maven-changelog-plugin/issues>
 - Security reports: see [SECURITY.md](SECURITY.md); never a public issue
 - Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md)
