@@ -32,6 +32,7 @@ import java.io.UnsupportedEncodingException;
 import java.io.Writer;
 import java.net.URLEncoder;
 import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -497,7 +498,7 @@ public class ChangeLogReport extends AbstractMavenReport {
                     getLog().info("Using existing changelog.xml...");
                     changelogList = ChangeLog.loadChangedSets(
                             new InputStreamReader(Files.newInputStream(outputXML.toPath()), getOutputEncoding()));
-                } catch (FileNotFoundException e) {
+                } catch (FileNotFoundException | NoSuchFileException e) {
                     // do nothing, just regenerate
                 } catch (Exception e) {
                     throw new MavenReportException("An error occurred while parsing " + outputXML.getAbsolutePath(), e);
