@@ -21,12 +21,13 @@ package org.apache.maven.plugins.changelog.stubs;
 import java.util.Collections;
 import java.util.Date;
 
+import org.apache.maven.scm.command.changelog.ChangeLogScmResult;
 import org.apache.maven.scm.command.changelog.ChangeLogSet;
 
 /**
  * @author Edwin Punzalan
  */
-public class ChangeLogScmResultStub extends org.apache.maven.scm.command.changelog.ChangeLogScmResult {
+public class ChangeLogScmResultStub extends ChangeLogScmResult {
     public ChangeLogScmResultStub() {
         this("", "", "", true);
     }
