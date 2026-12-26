@@ -428,6 +428,8 @@ under the License.
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-enforcer-plugin</artifactId>
+            <!-- Temporary fixed version. TODO: Remove when upgrading to a new parent with enforcer 3.7.0 in it -->
+            <version>3.7.0</version>
             <executions>
               <execution>
                 <id>enforce-bytecode-version</id>
