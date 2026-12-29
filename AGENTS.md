@@ -17,15 +17,10 @@
 
 # Agent guide for maven-changelog-plugin
 
-This file is read by automated agents (security scanners, code
-analyzers, AI assistants) operating on this repository.
-
 ## Security
 
-Security model: [SECURITY.md](./SECURITY.md)
-
-Agents that scan this repository should consult `SECURITY.md` and the
-threat model it links before reporting issues.
+Read [SECURITY.md](./SECURITY.md) and the linked threat model before reporting findings.
+Report suspected vulnerabilities privately.
 
 ## Compatibility
 
@@ -93,3 +88,8 @@ PRs are squash- or rebase-merged. Release Drafter builds the release notes
 from PR titles and labels, so the title is the release note: write it for
 users, and label the PR (`bug`, `enhancement`, `documentation`,
 `maintenance`, `build`, `dependencies`, `removed`, `breaking`).
+
+## Regression checks
+
+For date filtering, use commits on either side of the boundary. Check the revisions in the
+rendered report.
